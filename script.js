@@ -451,12 +451,18 @@ function openContact(){
   $("x").onclick = () => dlg.close();
 }
 
-/* image path without extension? try png, jpg, jpeg, webp automatically */
+
 const EXT = ["png", "jpg", "jpeg", "webp", "jfif", "avif", "gif", "bmp", "PNG", "JPG", "JPEG"];
+
 function imgSrc(p){
-  return /^data:|\.\w{3,4}$/.test(p) ? `src="${p}"`
-    : `src="${p}.${EXT[0]}" data-base="${p}" data-n="0" onerror="nextExt(this)"`;
+  if (p.startsWith("data:")) return `src="${p}"`;
+
+  // Use the filename only, because images are in the main repository folder
+  const base = p.split("/").pop().replace(/\.[^.]+$/, "");
+
+  return `src="${base}.${EXT[0]}" data-base="${base}" data-n="0" onerror="nextExt(this)"`;
 }
+
 function nextExt(el){
   const n = (+el.dataset.n || 0) + 1;
   if (n < EXT.length){ el.dataset.n = n; el.src = el.dataset.base + "." + EXT[n]; }
