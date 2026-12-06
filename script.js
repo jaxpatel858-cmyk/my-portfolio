@@ -57,7 +57,6 @@ const FOLDERS = [
         ] },
       { name:"Typography",                works:[
           { title:"Shape", img:"imag/photoshop/Typography/ty-01", url:"#" },
-          { title:"Carrot", img:"imag/photoshop/Typography/ty-02", url:"#" },
           { title:"Summer", img:"imag/photoshop/Typography/ty-03", url:"#" },
           { title:"Banana", img:"imag/photoshop/Typography/ty-04", url:"#" },
           { title:"Your logo is not your brand", img:"imag/photoshop/Typography/ty-05", url:"#" }
