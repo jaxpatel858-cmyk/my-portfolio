@@ -145,11 +145,10 @@ button.work{background:none;border:0;padding:0;text-align:left;cursor:pointer;fo
   display: block;
 }
 
-
-/* Hide names below portfolio images */
-.app-name,
-.image-name,
-.project-name,
-.gallery-name {
+/* Hide image names */
+.gallery-item span,
+.gallery-item p,
+.image-title,
+.image-name {
   display: none !important;
 }
