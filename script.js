@@ -57,6 +57,7 @@ const FOLDERS = [
         ] },
       { name:"Typography",                works:[
           { title:"Shape", img:"imag/photoshop/Typography/ty-01", url:"#" },
+          { title:"Carrot", img:"imag/photoshop/Typography/ty-02", url:"#" },
           { title:"Summer", img:"imag/photoshop/Typography/ty-03", url:"#" },
           { title:"Banana", img:"imag/photoshop/Typography/ty-04", url:"#" },
           { title:"Your logo is not your brand", img:"imag/photoshop/Typography/ty-05", url:"#" }
@@ -468,8 +469,9 @@ function showWorks(f, title, works, back){
       ? `<img ${imgSrc(w.img)} alt="${w.title}" loading="lazy"${(w.ratio || w.fit) ? ` style="${w.ratio ? "aspect-ratio:" + w.ratio + ";" : ""}${w.fit ? "object-fit:" + w.fit : ""}"` : ""}>`
       : `<span class="ph" style="background:linear-gradient(135deg,${f.bg},${f.color})"></span>`;
     return w.img
-     ? `<button class="work" data-i="${i}">${inner}</button>`
-: `<a class="work" href="${w.url}"${w.url !== "#" ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>`;  }).join("");
+      ? `<button class="work" data-i="${i}">${inner}<span>${w.title}</span></button>`
+      : `<a class="work" href="${w.url}"${w.url !== "#" ? ' target="_blank" rel="noopener"' : ""}>${inner}<span>${w.title}</span></a>`;
+  }).join("");
   dlg.innerHTML = `<div class="dhead">${badgeOf(f)}<div><h3>${title}</h3><p>${works.length} project${works.length > 1 ? "s" : ""} in ${f.name}</p></div></div>
     <div class="works">${tiles}</div>
     <div class="row">${back ? '<button class="btn" id="back">Back</button>' : ''}<button class="btn ghost" id="x">Close</button></div>`;
@@ -482,7 +484,8 @@ function showWorks(f, title, works, back){
 
 /* one project, shown big */
 function showImage(f, w, back){
-  dlg.innerHTML = `<img class="big" ${imgSrc(w.img)} alt="">
+  dlg.innerHTML = `<div class="dhead">${badgeOf(f)}<div><h3>${w.title}</h3><p>${f.name}</p></div></div>
+    <img class="big" ${imgSrc(w.img)} alt="${w.title}">
     <div class="row"><button class="btn" id="back">Back</button><button class="btn ghost" id="x">Close</button></div>`;
   $("back").onclick = back;
   $("x").onclick = () => dlg.close();
