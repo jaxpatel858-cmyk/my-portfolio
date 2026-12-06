@@ -144,3 +144,12 @@ button.work{background:none;border:0;padding:0;text-align:left;cursor:pointer;fo
   height: 76px;
   display: block;
 }
+
+
+/* Hide names below portfolio images */
+.app-name,
+.image-name,
+.project-name,
+.gallery-name {
+  display: none !important;
+}
