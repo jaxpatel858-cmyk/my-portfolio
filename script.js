@@ -451,18 +451,12 @@ function openContact(){
   $("x").onclick = () => dlg.close();
 }
 
-
+/* image path without extension? try png, jpg, jpeg, webp automatically */
 const EXT = ["png", "jpg", "jpeg", "webp", "jfif", "avif", "gif", "bmp", "PNG", "JPG", "JPEG"];
-
 function imgSrc(p){
-  if (p.startsWith("data:")) return `src="${p}"`;
-
-  // Use the filename only, because images are in the main repository folder
-  const base = p.split("/").pop().replace(/\.[^.]+$/, "");
-
-  return `src="${base}.${EXT[0]}" data-base="${base}" data-n="0" onerror="nextExt(this)"`;
+  return /^data:|\.\w{3,4}$/.test(p) ? `src="${p}"`
+    : `src="${p}.${EXT[0]}" data-base="${p}" data-n="0" onerror="nextExt(this)"`;
 }
-
 function nextExt(el){
   const n = (+el.dataset.n || 0) + 1;
   if (n < EXT.length){ el.dataset.n = n; el.src = el.dataset.base + "." + EXT[n]; }
@@ -475,9 +469,8 @@ function showWorks(f, title, works, back){
       ? `<img ${imgSrc(w.img)} alt="${w.title}" loading="lazy"${(w.ratio || w.fit) ? ` style="${w.ratio ? "aspect-ratio:" + w.ratio + ";" : ""}${w.fit ? "object-fit:" + w.fit : ""}"` : ""}>`
       : `<span class="ph" style="background:linear-gradient(135deg,${f.bg},${f.color})"></span>`;
     return w.img
-      ? `<button class="work" data-i="${i}">${inner}<span>${w.title}</span></button>`
-      : `<a class="work" href="${w.url}"${w.url !== "#" ? ' target="_blank" rel="noopener"' : ""}>${inner}<span>${w.title}</span></a>`;
-  }).join("");
+     ? `<button class="work" data-i="${i}">${inner}</button>`
+: `<a class="work" href="${w.url}"${w.url !== "#" ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>`;  }).join("");
   dlg.innerHTML = `<div class="dhead">${badgeOf(f)}<div><h3>${title}</h3><p>${works.length} project${works.length > 1 ? "s" : ""} in ${f.name}</p></div></div>
     <div class="works">${tiles}</div>
     <div class="row">${back ? '<button class="btn" id="back">Back</button>' : ''}<button class="btn ghost" id="x">Close</button></div>`;
@@ -490,8 +483,7 @@ function showWorks(f, title, works, back){
 
 /* one project, shown big */
 function showImage(f, w, back){
-  dlg.innerHTML = `<div class="dhead">${badgeOf(f)}<div><h3>${w.title}</h3><p>${f.name}</p></div></div>
-    <img class="big" ${imgSrc(w.img)} alt="${w.title}">
+  dlg.innerHTML = `<img class="big" ${imgSrc(w.img)} alt="">
     <div class="row"><button class="btn" id="back">Back</button><button class="btn ghost" id="x">Close</button></div>`;
   $("back").onclick = back;
   $("x").onclick = () => dlg.close();
