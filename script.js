@@ -469,7 +469,7 @@ function showWorks(f, title, works, back){
       ? `<img ${imgSrc(w.img)} alt="${w.title}" loading="lazy"${(w.ratio || w.fit) ? ` style="${w.ratio ? "aspect-ratio:" + w.ratio + ";" : ""}${w.fit ? "object-fit:" + w.fit : ""}"` : ""}>`
       : `<span class="ph" style="background:linear-gradient(135deg,${f.bg},${f.color})"></span>`;
     return w.img
-      ? `<button class="work" data-i="${i}">${inner}<span>${w.title}</span></button>`
+     ? `<button class="work" data-i="${i}">${inner}</button>`
       : `<a class="work" href="${w.url}"${w.url !== "#" ? ' target="_blank" rel="noopener"' : ""}>${inner}<span>${w.title}</span></a>`;
   }).join("");
   dlg.innerHTML = `<div class="dhead">${badgeOf(f)}<div><h3>${title}</h3><p>${works.length} project${works.length > 1 ? "s" : ""} in ${f.name}</p></div></div>
